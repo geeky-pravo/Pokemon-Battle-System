@@ -1,13 +1,20 @@
 import random
 
 class Pokemon:
-    def __init__(self,name,hp,attack_power,defense):
+    def __init__(self,name,hp,attack_power,defense,energy=100):
         self.name = name
         self.hp = hp
         self.attack_power = attack_power
         self.defense = defense
+        self.energy = energy
 
     def attack(self,opponent):
+
+        if self.energy < 10:
+            print("Not enough energy!")
+            return
+
+        self.energy -= 10
         
         if self.hp <= 0:
             print(f"{self.name} cannot attack!")
